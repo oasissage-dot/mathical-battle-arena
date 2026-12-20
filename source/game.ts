@@ -1,16 +1,16 @@
 export const creatures=[
- {name:"Lunabelle",element:"Fairy",icon:"🦊",color:"#f2a3d7"},
- {name:"Frostwing",element:"Ice",icon:"🐉",color:"#90dfff"},
- {name:"Flareclaw",element:"Fire",icon:"🦁",color:"#ff9b66"},
- {name:"Leafbloom",element:"Nature",icon:"🐰",color:"#7cd6a3"},
- {name:"Voltstrike",element:"Lightning",icon:"🐆",color:"#f7d36b"},
- {name:"Aquafinn",element:"Water",icon:"🐬",color:"#49cde1"},
- {name:"Shadowfang",element:"Shadow",icon:"🐺",color:"#b69aff"},
- {name:"Starshine",element:"Light",icon:"🦄",color:"#ffdcf2"},
- {name:"Terrabear",element:"Earth",icon:"🐻",color:"#d3a177"},
- {name:"Skyfeather",element:"Wind",icon:"🦅",color:"#81e0d9"},
- {name:"Mysticat",element:"Psychic",icon:"🐱",color:"#c9a5ff"},
- {name:"Steelosaur",element:"Metal",icon:"🦕",color:"#b7cbd8"}
+ {name:"Lunabelle",element:"Fairy",icon:"🦊",color:"#f2a3d7",restrictedItem:"rainbow"},
+ {name:"Frostwing",element:"Ice",icon:"🐉",color:"#90dfff",restrictedItem:"blaze"},
+ {name:"Flareclaw",element:"Fire",icon:"🦁",color:"#ff9b66",restrictedItem:"frost"},
+ {name:"Leafbloom",element:"Nature",icon:"🐰",color:"#7cd6a3",restrictedItem:"power"},
+ {name:"Voltstrike",element:"Lightning",icon:"🐆",color:"#f7d36b",restrictedItem:"shield"},
+ {name:"Aquafinn",element:"Water",icon:"🐬",color:"#49cde1",restrictedItem:"thunder"},
+ {name:"Shadowfang",element:"Shadow",icon:"🐺",color:"#b69aff",restrictedItem:"wand"},
+ {name:"Starshine",element:"Light",icon:"🦄",color:"#ffdcf2",restrictedItem:"void"},
+ {name:"Terrabear",element:"Earth",icon:"🐻",color:"#d3a177",restrictedItem:"time"},
+ {name:"Skyfeather",element:"Wind",icon:"🦅",color:"#81e0d9",restrictedItem:"mirror"},
+ {name:"Mysticat",element:"Psychic",icon:"🐱",color:"#c9a5ff",restrictedItem:"purity"},
+ {name:"Steelosaur",element:"Metal",icon:"🦕",color:"#b7cbd8",restrictedItem:"life"}
 ] as const;
 export const items=[
  {id:"power",name:"Power Crystal",icon:"💎",role:"Attack",description:"Double your damage."},
@@ -26,6 +26,9 @@ export const items=[
  {id:"void",name:"Void Portal",icon:"🌀",role:"Defense",description:"Limit incoming damage to 25."},
  {id:"purity",name:"Purity Pearl",icon:"🔮",role:"Defense",description:"Cancel the attack item, restoring base damage."}
 ] as const;
+export function isItemRestricted(creatureIndex:number,itemId:string):boolean {
+ return creatures[creatureIndex].restrictedItem===itemId;
+}
 export const MAX_HP=150;
 export const START_TOKENS=5;
 export const BAG_CAPACITY=5;

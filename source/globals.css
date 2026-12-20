@@ -25,3 +25,10 @@
 
 /* Countdown and unavailable creature feedback */
 .question-timer{padding:10px 12px;margin:12px 0;border:1px solid #41516c;border-radius:11px;background:#10192b;color:#dce8ff}.timer-top{display:flex;justify-content:space-between;align-items:center;font-size:.85rem;font-weight:650}.timer-top strong{font-size:1.25rem;font-variant-numeric:tabular-nums;color:#90e4bc}.timer-track{height:7px;border-radius:7px;background:#090e1d;overflow:hidden;margin-top:5px}.timer-track>div{height:100%;background:#63dfa1;transition:width .18s linear}.question-timer.urgent{border-color:#ed787f}.question-timer.urgent .timer-top strong{color:#ffaaaa}.question-timer.urgent .timer-track>div{background:#f87171}.creature-card.taken{opacity:.52;cursor:not-allowed;position:relative}.taken-label{position:absolute;top:5px;right:5px;background:#111a29ed;color:#f4f6ff;border:1px solid #515d73;border-radius:8px;font-size:.62rem;font-weight:750;padding:3px 5px;z-index:2}
+
+/* Each creature has one uniquely restricted shop item. */
+.chosen .restriction-note{color:#f1bf92;font-size:.73rem;line-height:1.25;margin-top:4px}
+.shop-restriction{color:#ffbd95;font-weight:700;margin-top:10px;font-size:.9rem}
+.shop-item.restricted{border-color:#965b62;background:#251b29}
+.shop-item.restricted>.item-icon{filter:saturate(.45);opacity:.8}
+.shop-item.restricted .buy{opacity:1;color:#ffb4b9;background:#3d2635;border-color:#99606a;white-space:normal;line-height:1.2;font-size:.75rem;min-width:87px;max-width:105px;padding:7px 8px;flex-shrink:0;cursor:not-allowed;text-align:center}

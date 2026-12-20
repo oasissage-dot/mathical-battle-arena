@@ -35,3 +35,22 @@ cp source/globals.css style.css
 ```
 
 The published game uses the existing original game rules, including Easy 20 / Hard 40 damage (all operands and answers within 100), 150 HP, 5 tokens, 5 slots, shared item pool, music and mirrored artwork. Starlight Wand is a defense item: the defender takes the full incoming damage and the attacker takes the same damage. The game has a 15-second response timer (including a fresh timer for Time Reversal) that automatically passes the turn on timeout. Players must select different creatures. Rainbow Prism retains its original effect.
+
+## Unique creature restrictions
+
+Each creature has exactly one unavailable item, shown during selection and in the shop. Other creatures may purchase it unless it has sold out. All 12 pairings are distinct.
+
+| Creature | Cannot buy |
+| --- | --- |
+| Lunabelle | Rainbow Prism |
+| Frostwing | Blazing Orb |
+| Flareclaw | Frost Crystal |
+| Leafbloom | Power Crystal |
+| Voltstrike | Guardian Shield |
+| Aquafinn | Thunder Bolt |
+| Shadowfang | Starlight Wand |
+| Starshine | Void Portal |
+| Terrabear | Time Reversal |
+| Skyfeather | Magic Mirror |
+| Mysticat | Purity Pearl |
+| Steelosaur | Life Potion |

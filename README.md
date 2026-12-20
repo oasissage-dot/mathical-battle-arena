@@ -34,7 +34,7 @@ npx esbuild source/main.tsx --bundle --jsx=automatic --minify --target=es2022 --
 cp source/globals.css style.css
 ```
 
-The published game uses the existing original game rules, including Easy 20 / Hard 40 damage (all operands and answers within 100), 150 HP, 5 tokens, 5 slots, shared item pool, music and mirrored artwork. Starlight Wand is a defense item: the defender takes the full incoming damage and the attacker takes the same damage. The game has a 15-second response timer (including a fresh timer for Time Reversal) that automatically passes the turn on timeout. Players must select different creatures. Rainbow Prism retains its original effect.
+The published game uses the existing original game rules, including Easy 20 / Hard 40 damage (all operands and answers within 100), 150 HP, 5 tokens, 5 slots, shared item pool, music and mirrored artwork. Starlight Wand is a defense item: the defender takes the full incoming damage and the attacker takes the same damage. The game has a 15-second response timer that automatically passes the turn on timeout. Players must select different creatures. Time Reversal is an attack item that removes one random unused item from the opponent’s bag before defense; removed items stay sold out. Rainbow Prism blocks all defense items for the current attack. Frost Crystal is an attack item usable only on an Easy question, tripling its base damage to 60. Purity Pearl still cancels damage modifiers (but cannot undo item removal or bypass Rainbow Prism).
 
 ## Unique creature restrictions
 

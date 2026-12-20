@@ -16,15 +16,15 @@ export const items=[
  {id:"power",name:"Power Crystal",icon:"💎",role:"Attack",description:"Double your damage."},
  {id:"blaze",name:"Blazing Orb",icon:"🔥",role:"Attack",description:"Add 20 damage."},
  {id:"thunder",name:"Thunder Bolt",icon:"⚡",role:"Attack",description:"Increase damage by 50% (rounded down)."},
- {id:"rainbow",name:"Rainbow Prism",icon:"🌈",role:"Attack",description:"Reverse the digits of your base damage (20 becomes 2, 40 becomes 4)."},
+ {id:"rainbow",name:"Rainbow Prism",icon:"🌈",role:"Attack",description:"Prevent your opponent from using a defense item this turn."},
  {id:"wand",name:"Starlight Wand",icon:"🪄",role:"Defense",description:"Both creatures take the full incoming damage."},
- {id:"time",name:"Time Reversal",icon:"⏳",role:"Retry",description:"Try the same question once more after a wrong answer."},
+ {id:"time",name:"Time Reversal",icon:"⏳",role:"Attack",description:"Randomly remove one unused item from your opponent’s bag before they can defend."},
  {id:"shield",name:"Guardian Shield",icon:"🛡️",role:"Defense",description:"Halve incoming damage (rounded down)."},
- {id:"frost",name:"Frost Crystal",icon:"❄️",role:"Defense",description:"Reduce incoming damage by 20."},
+ {id:"frost",name:"Frost Crystal",icon:"❄️",role:"Attack",description:"Triple Easy-question damage from 20 to 60. Only usable on Easy questions."},
  {id:"mirror",name:"Magic Mirror",icon:"🪞",role:"Defense",description:"Reflect half the damage to the attacker; take the other half."},
  {id:"life",name:"Life Potion",icon:"🧪",role:"Defense",description:"Convert up to 20 incoming damage into healing; take the rest."},
  {id:"void",name:"Void Portal",icon:"🌀",role:"Defense",description:"Limit incoming damage to 25."},
- {id:"purity",name:"Purity Pearl",icon:"🔮",role:"Defense",description:"Cancel the attack item, restoring base damage."}
+ {id:"purity",name:"Purity Pearl",icon:"🔮",role:"Defense",description:"Cancel an attack item’s damage modifier, restoring base damage."}
 ] as const;
 export function isItemRestricted(creatureIndex:number,itemId:string):boolean {
  return creatures[creatureIndex].restrictedItem===itemId;
@@ -69,8 +69,18 @@ export function question(level:Level):Question {
  return pool[Math.floor(Math.random()*pool.length)];
 }
 export function randomQuestion():Question{return question(Math.random()<.5?0:1)}
-export function offense(base:number,id:string|null){switch(id){case "power":return base*2;case "blaze":return base+20;case "thunder":return Math.floor(base*1.5);case "rainbow":return Number(String(base).split("").reverse().join(""));default:return base}}
+export function offense(base:number,id:string|null){switch(id){case "power":return base*2;case "blaze":return base+20;case "thunder":return Math.floor(base*1.5);case "frost":return base===20?base*3:base;default:return base}}
+/** Eligibility and secondary effects are shared by the UI and battle logic. */
+export function attackUnavailableReason(id:string,base:number,opponentBag:readonly string[]):string|null {
+ if(id==="frost"&&base!==20)return "Easy questions only";
+ if(id==="time"&&opponentBag.length===0)return "Opponent has no unused items";
+ return null;
+}
+export function randomUnusedItem(bag:readonly string[]):string|null {
+ return bag.length?bag[Math.floor(Math.random()*bag.length)]:null;
+}
+export function blocksDefense(id:string|null):boolean{return id==="rainbow"}
 export function effects(base:number,atk:string|null,def:string|null){let incoming=offense(base,atk),reflect=0,heal=0;
- switch(def){case "shield":incoming=Math.floor(incoming/2);break;case "frost":incoming=Math.max(0,incoming-20);break;case "wand":reflect=incoming;break;case "mirror":reflect=Math.floor(incoming/2);incoming-=reflect;break;case "life":heal=Math.min(20,incoming);incoming-=heal;break;case "void":incoming=Math.min(25,incoming);break;case "purity":incoming=base;break;}
+ switch(blocksDefense(atk)?null:def){case "shield":incoming=Math.floor(incoming/2);break;case "wand":reflect=incoming;break;case "mirror":reflect=Math.floor(incoming/2);incoming-=reflect;break;case "life":heal=Math.min(20,incoming);incoming-=heal;break;case "void":incoming=Math.min(25,incoming);break;case "purity":incoming=base;break;}
  return {incoming,reflect,heal};
 }

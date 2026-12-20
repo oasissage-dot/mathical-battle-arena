@@ -17,7 +17,7 @@ export const items=[
  {id:"blaze",name:"Blazing Orb",icon:"🔥",role:"Attack",description:"Add 20 damage."},
  {id:"thunder",name:"Thunder Bolt",icon:"⚡",role:"Attack",description:"Increase damage by 50% (rounded down)."},
  {id:"rainbow",name:"Rainbow Prism",icon:"🌈",role:"Attack",description:"Reverse the digits of your base damage (20 becomes 2, 40 becomes 4)."},
- {id:"wand",name:"Starlight Wand",icon:"🪄",role:"Attack",description:"Round damage up to the next multiple of 20 (20 and 40 stay unchanged)."},
+ {id:"wand",name:"Starlight Wand",icon:"🪄",role:"Defense",description:"Both creatures take the full incoming damage."},
  {id:"time",name:"Time Reversal",icon:"⏳",role:"Retry",description:"Try the same question once more after a wrong answer."},
  {id:"shield",name:"Guardian Shield",icon:"🛡️",role:"Defense",description:"Halve incoming damage (rounded down)."},
  {id:"frost",name:"Frost Crystal",icon:"❄️",role:"Defense",description:"Reduce incoming damage by 20."},
@@ -29,6 +29,7 @@ export const items=[
 export const MAX_HP=150;
 export const START_TOKENS=5;
 export const BAG_CAPACITY=5;
+export const QUESTION_SECONDS=15;
 export const levels=[{name:"Easy",damage:20,range:"Within 100 · No regrouping"},{name:"Hard",damage:40,range:"Within 100 · Regrouping"}] as const;
 export type Level=0|1;
 export type Question={a:number;b:number;op:"+"|"−";answer:number;level:Level};
@@ -65,8 +66,8 @@ export function question(level:Level):Question {
  return pool[Math.floor(Math.random()*pool.length)];
 }
 export function randomQuestion():Question{return question(Math.random()<.5?0:1)}
-export function offense(base:number,id:string|null){switch(id){case "power":return base*2;case "blaze":return base+20;case "thunder":return Math.floor(base*1.5);case "rainbow":return Number(String(base).split("").reverse().join(""));case "wand":return Math.ceil(base/20)*20;default:return base}}
+export function offense(base:number,id:string|null){switch(id){case "power":return base*2;case "blaze":return base+20;case "thunder":return Math.floor(base*1.5);case "rainbow":return Number(String(base).split("").reverse().join(""));default:return base}}
 export function effects(base:number,atk:string|null,def:string|null){let incoming=offense(base,atk),reflect=0,heal=0;
- switch(def){case "shield":incoming=Math.floor(incoming/2);break;case "frost":incoming=Math.max(0,incoming-20);break;case "mirror":reflect=Math.floor(incoming/2);incoming-=reflect;break;case "life":heal=Math.min(20,incoming);incoming-=heal;break;case "void":incoming=Math.min(25,incoming);break;case "purity":incoming=base;break;}
+ switch(def){case "shield":incoming=Math.floor(incoming/2);break;case "frost":incoming=Math.max(0,incoming-20);break;case "wand":reflect=incoming;break;case "mirror":reflect=Math.floor(incoming/2);incoming-=reflect;break;case "life":heal=Math.min(20,incoming);incoming-=heal;break;case "void":incoming=Math.min(25,incoming);break;case "purity":incoming=base;break;}
  return {incoming,reflect,heal};
 }

@@ -34,4 +34,4 @@ npx esbuild source/main.tsx --bundle --jsx=automatic --minify --target=es2022 --
 cp source/globals.css style.css
 ```
 
-The published game uses the existing original game rules, including Easy 20 / Hard 40 damage (all operands and answers within 100), 150 HP, 5 tokens, 5 slots, shared item pool, music and mirrored artwork. Rainbow Prism and Starlight Wand retain their prior effects, which are not beneficial with base damage of 20/40.
+The published game uses the existing original game rules, including Easy 20 / Hard 40 damage (all operands and answers within 100), 150 HP, 5 tokens, 5 slots, shared item pool, music and mirrored artwork. Starlight Wand is a defense item: the defender takes the full incoming damage and the attacker takes the same damage. The game has a 15-second response timer (including a fresh timer for Time Reversal) that automatically passes the turn on timeout. Players must select different creatures. Rainbow Prism retains its original effect.

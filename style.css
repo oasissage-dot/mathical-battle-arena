@@ -22,3 +22,6 @@
 .sold-out .buy{opacity:1;background:#1e293b;color:#9caec6;border-color:#38445d;font-size:.8rem}
 .shop-item .sold-label{color:#e8bb89;font-weight:700;font-size:.78rem;margin-top:6px}
 @media(max-width:640px){.battle-tools{gap:4px}.battle-tools button{padding:7px 9px;min-height:38px;font-size:.82rem}.bag{gap:3px}}
+
+/* Countdown and unavailable creature feedback */
+.question-timer{padding:10px 12px;margin:12px 0;border:1px solid #41516c;border-radius:11px;background:#10192b;color:#dce8ff}.timer-top{display:flex;justify-content:space-between;align-items:center;font-size:.85rem;font-weight:650}.timer-top strong{font-size:1.25rem;font-variant-numeric:tabular-nums;color:#90e4bc}.timer-track{height:7px;border-radius:7px;background:#090e1d;overflow:hidden;margin-top:5px}.timer-track>div{height:100%;background:#63dfa1;transition:width .18s linear}.question-timer.urgent{border-color:#ed787f}.question-timer.urgent .timer-top strong{color:#ffaaaa}.question-timer.urgent .timer-track>div{background:#f87171}.creature-card.taken{opacity:.52;cursor:not-allowed;position:relative}.taken-label{position:absolute;top:5px;right:5px;background:#111a29ed;color:#f4f6ff;border:1px solid #515d73;border-radius:8px;font-size:.62rem;font-weight:750;padding:3px 5px;z-index:2}
